@@ -1,16 +1,3 @@
-"""Audits the lab: synced users and Azure RBAC
-
-Auth: borrows the Azure CLI sign-in through AzureCliCredential
-No stored secrets
-
-    az login --tenant <tenant>
-    $env:AZURE_SUBSCRIPTION_ID = (az account show --query id -o tsv)
-
-Usage:
-    python audit_hybrid_identity.py
-    python audit_hybrid_identity.py --save output/raw/audit.txt
-"""
-
 import argparse
 import os
 import sys
@@ -35,8 +22,6 @@ USER_FIELDS = (
 MEMBER_FIELDS = "displayName,userType,accountEnabled,onPremisesSyncEnabled,onPremisesDomainName"
 
 
-# Output 
-
 _lines = []
 
 
@@ -46,7 +31,6 @@ def out(text=""):
     _lines.append(text)
 
 
-# Auth helper 
 
 credential = AzureCliCredential()
 _subscription_id = ""
@@ -100,7 +84,6 @@ def get_all(url, resource):
     return items
 
 
-# Subscription ID 
 
 def read_subscription_id():
     value = os.environ.get("AZURE_SUBSCRIPTION_ID", "").strip()
@@ -114,9 +97,6 @@ def read_subscription_id():
     except ValueError:
         sys.exit("AZURE_SUBSCRIPTION_ID is not a GUID. Set it again with the command above.")
     return value
-
-
-# Synced users 
 
 def list_users():
     return get_all(f"{GRAPH}/v1.0/users?$select={USER_FIELDS}", GRAPH)
@@ -141,8 +121,6 @@ def report_synced_users(users):
     out()
 
 
-# RBAC report
-
 def resolve_principals(ids):
     """Object ID -> directory object"""
     if not ids:
@@ -162,7 +140,6 @@ def role_name(role_definition_id, rg_scope):
         except ApiError as e:
             if "HTTP 403" not in str(e):
                 raise
-            # Reader on the RG only
             guid = role_definition_id.rstrip("/").split("/")[-1]
             url = f"{ARM}{rg_scope}/providers/Microsoft.Authorization/roleDefinitions/{guid}?api-version={ARM_API}"
             data = get(url, ARM)
@@ -253,16 +230,12 @@ def report_rbac(sub_id, users_by_id):
             out(f"  {line}")
     out()
 
-
-# Main 
-
 def main():
     global _subscription_id
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("--save", metavar="PATH", help="also write the report to this file (UTF-8)")
     args = parser.parse_args()
 
-    # Windows consoles and redirects may not default to UTF-8
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
