@@ -5,21 +5,21 @@ and a tag policy, all at RG scope.
 
 ## What was built
 
-1. **Spending guardrails**: free-account spending limit on, plus a $5 monthly budget with alerts.
-2. **`rg-hybrid-lab`** with tags `env=lab` and `project=hybrid-identity`.
-3. **`CanNotDelete` lock** on the resource group.
-4. **Reader for `GG-Lab-Readers`**, the group synced from on-prem AD. Access follows
+1. Spending guardrails first, free-account spending limit on, plus a $5 monthly budget with alerts.
+2. `rg-hybrid-lab` with tags `env=lab` and `project=hybrid-identity`.
+3. `CanNotDelete` lock on the resource group.
+4. Reader for `GG-Lab-Readers`, the group synced from on-prem AD. Access follows
    on-prem group.
-5. **Azure Policy "Require a tag on resources"** (`env`), assigned to the resource group.
-6. **Storage account + Storage Blob Data Reader** for the same group (data-plane access).
+5. Azure Policy "Require a tag on resources" (`env`), assigned to the resource group.
+6. Storage account + Storage Blob Data Reader for the same group (data-plane access).
 
 ![Reader assigned to the synced group](../screenshots/p3-governance/p3-03-rg-iam-group.png)
 
 ## Control plane vs data plane
 
 The storage account shows both kinds of access for the same group:
-- **Reader** inherited from the resource group (read the resource)
-- **Storage Blob Data Reader** on the account itself (read the data)
+- Reader inherited from the resource group (read the resource)
+- Storage Blob Data Reader on the account itself (read the data)
 
 ![Inherited Reader and Storage Blob Data Reader](../screenshots/p3-governance/p3-05-storage-iam.png)
 
