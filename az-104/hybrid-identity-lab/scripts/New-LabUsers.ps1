@@ -1,10 +1,3 @@
-<#
-.SYNOPSIS
-    Creates Lab OUs, users and groups for the hybrid identity lab
-.EXAMPLE
-    .\New-LabUsers.ps1 -UpnSuffix tenant.onmicrosoft.com
-    (prompts for the password, masked)
-#>
 [CmdletBinding()]
 param(
     [Parameter(Mandatory)]
