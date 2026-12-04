@@ -4,18 +4,13 @@
 
 ## What was built
 
-1. **DC01 VM** with two adapters: NAT (outbound internet) and Internal Network `labnet`
-   (lab traffic only). See [setup](../README.md#setup).
-2. **Windows Server 2022, Desktop Experience.** 
-3. **Static IP** `10.0.0.10` on `labnet`. There's no DHCP on the lab network.
-4. **TLS 1.2 enforced** in the registry. Cloud Sync agent requirement.
-5. **Promoted to a new forest**, `lab.internal`, with AD integrated DNS and
-   forwarders to `1.1.1.1` and `8.8.8.8`.
-6. **Fixed DNS for a two-NIC DC** only the lab address is published.
-   See [troubleshooting](troubleshooting.md).
-7. **Added the UPN suffix** `<tenant>.onmicrosoft.com` before creating any users,
-   meaning on-prem and cloud sign-in names match.
-8. **Scripted OUs, users and groups** with [`New-LabUsers.ps1`](../scripts/New-LabUsers.ps1).
+1. DC01 VM 
+2. Windows Server 2022, Desktop Experience
+3. Static IP of `10.0.0.10` on `labnet`.
+4. Enforced TLS 1.2 as it's a requirement for the Cloud Sync agent.
+5. Promoted to a new forest, `lab.internal`, with DNS and forwarders to `1.1.1.1` and `8.8.8.8`.
+6. Added UPN `<tenant>.onmicrosoft.com` before creating any users. So on-prem and cloud sign-in names match.
+7. Scripted OUs, users and groups with [`New-LabUsers.ps1`](../scripts/New-LabUsers.ps1).
 
 ![Server Manager: AD DS and DNS roles](../screenshots/p1-onprem-ad/p1-01-server-manager-roles.png)
 ![UPN suffix added](../screenshots/p1-onprem-ad/p1-04-upn-suffix.png)
