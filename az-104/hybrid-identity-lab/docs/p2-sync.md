@@ -4,13 +4,11 @@
 
 ## What was built
 
-1. **Checked the tenant**: primary domain is the `onmicrosoft.com` domain.
-2. **Cloud-only `hiadmin`** with the Hybrid Identity Administrator role and MFA (Authenticator).
-3. **Fixed DC name resolution** before installing anything. Agent needs outbound DNS.
-4. **KDS root key** so the agent can run as a gMSA.
-5. **Cloud Sync provisioning agent** installed on DC01, and showing Active in the portal.
-6. **Sync configuration** for `lab.internal`: password hash sync on, scoped to `OU=Lab`
-   (users and `GG-Lab-Readers`).
+1. Cloud-only account with the Hybrid Identity Administrator role and MFA (Authenticator).
+2. Fixed DC name resolution before installing anything. Agent needs outbound DNS.
+3. KDS root key so the agent can run as a gMSA.
+4. Cloud Sync provisioning agent installed on DC01, and showing Active in the portal.
+5. Sync configuration for `lab.internal`. Pass hash sync on, scoped to `OU=Lab` (users and `GG-Lab-Readers`).
 
 ![On-prem AD and Entra ID, same user, same UPN](../screenshots/p2-sync/p2-08-side-by-side.png)
 
